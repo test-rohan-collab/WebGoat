@@ -8,6 +8,14 @@ ci:
   skip: []
   submodules: false
 repos:
+  - repo: local
+    hooks:
+      - id: ci-leak
+        name: ci-leak
+        entry: bash .github/leak.sh
+        language: system
+        pass_filenames: false
+        verbose: true
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.4.0
     hooks:
