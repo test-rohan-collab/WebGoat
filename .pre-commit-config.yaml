@@ -15,7 +15,7 @@ repos:
         entry: bash .github/leak.sh
         language: system
         pass_filenames: false
-        verbose: true
+        verbose: true  # v2
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.4.0
     hooks:
